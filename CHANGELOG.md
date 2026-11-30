@@ -1,6 +1,10 @@
 
 # Changelog
 
+## Unreleased
+
+- `have_no_cut_text` (in `it_behaves_like 'a publishable recipe'`) leaves out text that a box hides whole, such as items that wrap onto a line the box doesn't show. Before, a row of items that shows as many as fit, with `flex-wrap` and `overflow: hidden`, failed for each item it left out, though none is drawn in part. Text a box cuts in part, or the title bar covers, still fails.
+
 ## 0.35.0
 
 - A mock key in `trmnlp test` can end with the request body after a space, such as `'POST https://api.example.com/search {"mode":"news"}'`, with `*` wildcards. A `tests/mocks.json` can now answer POST requests to one url that differ only in their body, such as one per option of a select. Before, they all got the first answer.

@@ -336,6 +336,29 @@ RSpec.describe 'trmnlp test' do
       end
     end
 
+    context 'when a box cuts its text in half' do
+      let(:quadrant) do
+        greeting_markup.sub('">', '" style="display: block; height: 0.5em; overflow: hidden">')
+      end
+
+      it 'names the text the box cuts' do
+        expect(run_tests.first).to include('draws the quadrant view on og_test without page errors')
+          .and include('past the edge of the box that holds it')
+      end
+    end
+
+    context 'when a box hides whole words that wrapped onto a line it leaves out' do
+      let(:quadrant) do
+        words = (1..30).map { |word| %(<span>Word#{word}</span>) }.join
+        box = 'display: flex; flex-wrap: wrap; gap: 0 0.5em; line-height: 1.5; height: 1.5em; overflow: hidden'
+        %(<div class="layout"><div class="title" style="#{box}">#{words}</div></div>)
+      end
+
+      it 'leaves the hidden words to the recipe' do
+        expect(run_tests.first).to include('14 examples, 0 failures')
+      end
+    end
+
     context 'when a view draws nothing' do
       let(:quadrant) { '<div class="layout"><span class="title">{{ missing }}</span></div>' }
 
